@@ -16,6 +16,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -280,6 +281,12 @@ private fun ReceiptSection(group: Group) {
                 "Paid by ${nameOf(expense.paidById)} · shared by ${expense.participantIds.joinToString("، ") { nameOf(it) }}",
                 style = MaterialTheme.typography.bodyMedium
             )
+            TextButton(
+                onClick = { GroupStore.removeExpense(group.id, expense.id) },
+                modifier = Modifier.testTag("removeExpense_" + expense.title)
+            ) {
+                Text("Remove")
+            }
         }
     }
 
