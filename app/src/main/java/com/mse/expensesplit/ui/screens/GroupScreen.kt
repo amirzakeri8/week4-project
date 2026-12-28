@@ -239,7 +239,7 @@ private fun ExpenseForm(group: Group) {
                     group.id,
                     Expense(
                         title = title.trim(),
-                        amount = amountText.trim().toLong(),
+                        amount = ExpenseValidator.parseAmount(amountText)!!,
                         paidById = payerId!!,
                         participantIds = group.members.map { it.id }.filter { it in participantIds }
                     )

@@ -8,6 +8,17 @@ data class ExpenseErrors(
 )
 
 object ExpenseValidator {
+    private val plainDigitsRegex = Regex("^\\d+$")
+    private val commaGroupedRegex = Regex("^\\d{1,3}(,\\d{3})*$")
+
+    fun parseAmount(amountText: String): Long? {
+        val trimmed = amountText.trim()
+        if (!plainDigitsRegex.matches(trimmed) && !commaGroupedRegex.matches(trimmed)) {
+            return null
+        }
+        return trimmed.replace(",", "").toLongOrNull()
+    }
+
     fun validate(
         title: String,
         amountText: String,
@@ -15,7 +26,7 @@ object ExpenseValidator {
         participantIds: List<String>,
         members: List<Member>
     ): ExpenseErrors {
-        val amount = amountText.trim().toLongOrNull()
+        val amount = parseAmount(amountText)
         val memberIds = members.map { it.id }.toSet()
         val validParticipants = participantIds.filter { it in memberIds }.distinct()
 
